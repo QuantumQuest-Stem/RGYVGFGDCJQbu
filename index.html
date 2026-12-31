@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quantum Quest</title>
+<meta name="claude:search" content="Quantum Quest is an AI cooking helper with Indian and European languages that turns leftover ingredients into recipe ideas to cut food waste. People list what they have, get a recipe, take a food waste quiz and meet the project team.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="gate" style="position:fixed;inset:0;z-index:20;background:#172248;display:grid;place-items:center;padding:1rem;overflow:auto">
+<form id="login" style="width:min(22rem,100%);background:#fbf5e3;color:#1b2650;border:3px solid #d4a83f;border-radius:18px;padding:1.5rem;display:grid;gap:.7rem">
+  <h2>Quantum Quest login</h2>
+  <label>Username<br><input id="user" required autocomplete="username" style="width:100%;font:inherit;padding:.5rem"></label>
+  <label>Password<br><input id="pass" type="password" required minlength="4" autocomplete="current-password" style="width:100%;font:inherit;padding:.5rem"></label>
+  <button class="main">Log in or sign up</button>
+  <small id="msg" role="status">New here? Your account is created on this device. Don’t use a real password.</small>
+</form>
+</div>
+<nav><a href="#kitchen" data-t="cook"></a><a href="#quiz" data-t="quizh"></a><a href="#dishes">🍽️ Dishes</a><a href="#about" data-t="about"></a><a href="#team" data-t="team"></a></nav>
+<main>
+<header><button id="music" aria-label="Background music" aria-pressed="false">🎵 ▶</button> <select id="lang" aria-label="Language"><option value="0">English</option><option value="1">हिन्दी</option><option value="2">मराठी</option><option value="3">ગુજરાતી</option><optgroup label="Indian"><option value="4">অসমীয়া (Assamese)</option><option value="5">বাংলা (Bengali)</option><option value="6">बड़ो (Bodo)</option><option value="7">डोगरी (Dogri)</option><option value="8">ಕನ್ನಡ (Kannada)</option><option value="9">کٲشُر (Kashmiri)</option><option value="10">कोंकणी (Konkani)</option><option value="11">मैथिली (Maithili)</option><option value="12">മലയാളം (Malayalam)</option><option value="13">মৈতৈলোন্ (Manipuri)</option><option value="14">नेपाली (Nepali)</option><option value="15">ଓଡ଼ିଆ (Odia)</option><option value="16">ਪੰਜਾਬੀ (Punjabi)</option><option value="17">संस्कृतम् (Sanskrit)</option><option value="18">ᱥᱟᱱᱛᱟᱲᱤ (Santali)</option><option value="19">سنڌي (Sindhi)</option><option value="20">தமிழ் (Tamil)</option><option value="21">తెలుగు (Telugu)</option><option value="22">اردو (Urdu)</option></optgroup><optgroup label="European"><option value="23">Español (Spanish)</option><option value="24">Français (French)</option><option value="25">Deutsch (German)</option><option value="26">Italiano (Italian)</option><option value="27">Português (Portuguese)</option><option value="28">Nederlands (Dutch)</option><option value="29">Polski (Polish)</option><option value="30">Русский (Russian)</option><option value="31">Українська (Ukrainian)</option><option value="32">Română (Romanian)</option><option value="33">Ελληνικά (Greek)</option><option value="34">Magyar (Hungarian)</option><option value="35">Čeština (Czech)</option><option value="36">Slovenčina (Slovak)</option><option value="37">Slovenščina (Slovenian)</option><option value="38">Hrvatski (Croatian)</option><option value="39">Српски (Serbian)</option><option value="40">Bosanski (Bosnian)</option><option value="41">Български (Bulgarian)</option><option value="42">Македонски (Macedonian)</option><option value="43">Shqip (Albanian)</option><option value="44">Svenska (Swedish)</option><option value="45">Norsk (Norwegian)</option><option value="46">Dansk (Danish)</option><option value="47">Suomi (Finnish)</option><option value="48">Íslenska (Icelandic)</option><option value="49">Eesti (Estonian)</option><option value="50">Latviešu (Latvian)</option><option value="51">Lietuvių (Lithuanian)</option><option value="52">Беларуская (Belarusian)</option><option value="53">Gaeilge (Irish)</option><option value="54">Cymraeg (Welsh)</option><option value="55">Malti (Maltese)</option><option value="56">Català (Catalan)</option><option value="57">Euskara (Basque)</option></optgroup></select><div id="status" aria-live="polite"></div><img class="logo" src="logo.png" alt="Quantum Quest logo"><h1>Quantum Quest</h1><div data-t="tag"></div></header>
+<section>
+  <h2 data-t="how"></h2>
+  <ol class="steps"><li data-t="s1"></li><li data-t="s2"></li><li data-t="s3"></li></ol>
+</section>
+
+<section>
+  <h2 data-t="kitchen"></h2>
+  <textarea id="food" rows="3" aria-label="Your ingredients" placeholder="rice, curd, onion, tomato"></textarea>
+  <div class="chips" id="chips"></div>
+  <button class="main" id="cook" data-t="cook"></button>
+  <div id="recipe" aria-live="polite"></div>
+  <div id="picture" style="text-align:center"></div>
+  <small data-t="safe"></small>
+</section>
+
+<section>
+  <h2 data-t="quizh"></h2>
+  <p id="q"></p>
+  <div id="opts"></div>
+  <p id="why" aria-live="polite"></p>
+  <button id="next" hidden></button>
+</section>
+
+<section>
+  <h2>Dish gallery</h2>
+  <div id="gallery" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem"></div>
+  <small>Illustrations, not photos.</small>
+</section>
+<section>
+  <h2 data-t="about"></h2>
+  <p data-t="aboutx"></p>
+  <h2 data-t="what"></h2>
+  <p data-t="whatx"></p>
+</section>
+<section>
+  <h2 data-t="team"></h2>
+  <ul>
+    <li><b>Namit Oberoi</b><br><span data-t="r0"></span><br><small data-t="d0"></small></li>
+    <li><b>Saksham Goyal</b><br><span data-t="r1"></span><br><small data-t="d1"></small></li>
+    <li><b>Arjun Shekhawat</b><br><span data-t="r2"></span><br><small data-t="d2"></small></li>
+    <li><b>Chitrarth Malhotra</b><br><span data-t="r3"></span><br><small data-t="d3"></small></li>
+  </ul>
+</section>
+</main>
+<footer><b>Quantum Quest</b><br><span data-t="tag"></span></footer>
+<script src="script.js"></script>
+</body>
+</html>
